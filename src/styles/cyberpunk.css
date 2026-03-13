@@ -749,3 +749,259 @@ body::before {
     transform: translate(-2px, -2px);
   }
 }
+
+/* ============================================
+   COMPACT LAYOUT STYLES
+   ============================================ */
+
+/* Compact Port Row - Single Line Layout */
+.port-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 80px 100px 90px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-tertiary);
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  cursor: default;
+}
+
+.port-row:hover {
+  background: var(--bg-tertiary);
+}
+
+.port-row.monitored {
+  background: linear-gradient(90deg, var(--bg-secondary), rgba(255, 0, 160, 0.08));
+  border-left: 3px solid var(--neon-pink);
+}
+
+.port-row.monitored:hover {
+  background: linear-gradient(90deg, var(--bg-tertiary), rgba(255, 0, 160, 0.12));
+}
+
+.port-row-port {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.port-row-process {
+  color: var(--text-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.port-row-pid {
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+}
+
+.port-row-state {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+}
+
+.port-row-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* Compact Row Buttons */
+.btn-row {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.btn-row-success {
+  border-color: var(--success-green);
+  color: var(--success-green);
+}
+
+.btn-row-success:hover {
+  background: rgba(0, 255, 136, 0.15);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+
+.btn-row-danger {
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+}
+
+.btn-row-danger:hover {
+  background: rgba(255, 51, 102, 0.15);
+  box-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+}
+
+.btn-row-primary {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.btn-row-primary:hover {
+  background: rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Compact Sort Header Row */
+.sort-header-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 80px 100px 90px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+  border-bottom: 2px solid var(--neon-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  user-select: none;
+}
+
+.sort-header-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.sort-header-cell:hover {
+  color: var(--neon-cyan);
+}
+
+.sort-header-cell.active {
+  color: var(--neon-cyan);
+}
+
+.sort-header-cell.actions {
+  justify-content: flex-end;
+  cursor: default;
+}
+
+.sort-header-cell.actions:hover {
+  color: var(--text-muted);
+}
+
+/* Compact Port List */
+.port-list.compact {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.port-list.compact::-webkit-scrollbar {
+  width: 6px;
+}
+
+.port-list.compact::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.port-list.compact::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  border-radius: 3px;
+}
+
+/* Manual Add Section */
+.manual-add-section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.manual-add-input {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-tertiary);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.manual-add-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.manual-add-input::placeholder {
+  color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* Compact Empty State */
+.empty-state.compact {
+  padding: 30px 20px;
+}
+
+.empty-state.compact .empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.empty-state.compact .empty-state-title {
+  font-size: 1rem;
+}
+
+/* Monitored Panel Specific */
+.monitored-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.monitored-panel .panel-header {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+/* Responsive adjustments for compact layout */
+@media (max-width: 1200px) {
+  .port-row,
+  .sort-header-row {
+    grid-template-columns: 70px 1fr 70px 90px 80px;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .port-row-port {
+    font-size: 0.9rem;
+  }
+
+  .port-row-state {
+    font-size: 0.65rem;
+  }
+
+  .btn-row {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+  }
+}

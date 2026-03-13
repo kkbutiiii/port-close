@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- 📝 手动添加端口监控 - 在 Monitor 面板输入端口号直接添加
+- 📊 搜索结果显示匹配计数 (匹配 X / 总计 Y)
+
+### Changed
+- 📐 紧凑单行布局 - 端口列表改为单行显示，更节省空间
+- 🔧 优化字体大小和间距，显示更多内容
+
+### Fixed
+- 🔍 修复搜索过滤功能，现在正确过滤显示列表
+- 📈 修复 All Ports 列表排序功能
+
 ### Planned
 - 端口冲突检测功能
 - 历史记录（kill过的进程记录）

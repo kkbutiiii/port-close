@@ -26,65 +26,45 @@ export function PortCard({
   };
 
   return (
-    <div className={`port-card ${isMonitored ? 'monitored' : ''}`}>
-      <div className="port-header">
-        <span className="port-number">{port.port}</span>
-        {showActions && (
-          <div className="port-actions">
-            {isMonitored ? (
-              <>
-                <button
-                  className="btn btn-danger btn-icon"
-                  onClick={() => onKill?.(port)}
-                  title="Kill Process"
-                >
-                  ⚡
-                </button>
-                <button
-                  className="btn btn-primary btn-icon"
-                  onClick={() => onRemoveFromMonitored?.(port.pid)}
-                  title="Remove from Monitored"
-                >
-                  ✕
-                </button>
-              </>
-            ) : (
+    <div className={`port-row ${isMonitored ? 'monitored' : ''}`} title={port.process_path}>
+      <span className="port-row-port">{port.port}</span>
+      <span className="port-row-process" title={port.process_path}>
+        {port.process_name}
+      </span>
+      <span className="port-row-pid">{port.pid}</span>
+      <span className={`port-row-state state-badge ${getStateClass(port.state)}`}>
+        {port.state}
+      </span>
+      {showActions && (
+        <div className="port-row-actions">
+          {isMonitored ? (
+            <>
               <button
-                className="btn btn-success btn-icon"
-                onClick={() => onAddToMonitored?.(port)}
-                title="Add to Monitored"
+                className="btn-row btn-row-danger"
+                onClick={() => onKill?.(port)}
+                title="Kill Process"
               >
-                +
+                ⚡
               </button>
-            )}
-          </div>
-        )}
-      </div>
-      <div className="port-info">
-        <div className="port-info-item">
-          <span className="port-info-label">Process</span>
-          <span className="port-info-value">{port.process_name}</span>
+              <button
+                className="btn-row btn-row-primary"
+                onClick={() => onRemoveFromMonitored?.(port.pid)}
+                title="Remove from Monitored"
+              >
+                ✕
+              </button>
+            </>
+          ) : (
+            <button
+              className="btn-row btn-row-success"
+              onClick={() => onAddToMonitored?.(port)}
+              title="Add to Monitored"
+            >
+              +
+            </button>
+          )}
         </div>
-        <div className="port-info-item">
-          <span className="port-info-label">PID</span>
-          <span className="port-info-value">{port.pid}</span>
-        </div>
-        <div className="port-info-item">
-          <span className="port-info-label">Protocol</span>
-          <span className="port-info-value">{port.protocol}</span>
-        </div>
-        <div className="port-info-item">
-          <span className="port-info-label">State</span>
-          <span className={`state-badge ${getStateClass(port.state)}`}>
-            {port.state}
-          </span>
-        </div>
-        {port.process_path && (
-          <div className="port-path">
-            {port.process_path}
-          </div>
-        )}
-      </div>
+      )}
     </div>
   );
 }

@@ -77,6 +77,40 @@ export function usePorts() {
     });
   }, []);
 
+  // Add monitored by port number
+  const addMonitoredByPortNumber = useCallback((portNumber: number): KillResult => {
+    // Find port in allPorts
+    const portInfo = allPorts.find(p => p.port === portNumber);
+
+    if (!portInfo) {
+      return {
+        success: false,
+        message: `Port ${portNumber} is not currently in use by any process`
+      };
+    }
+
+    // Check if already monitored
+    if (monitoredPorts.some(mp => mp.pid === portInfo.pid)) {
+      return {
+        success: false,
+        message: `Port ${portNumber} (${portInfo.process_name}) is already in monitored list`
+      };
+    }
+
+    // Add to monitored
+    setMonitoredPorts(prev => [...prev, {
+      pid: portInfo.pid,
+      port: portInfo.port,
+      processName: portInfo.process_name,
+      addedAt: Date.now()
+    }]);
+
+    return {
+      success: true,
+      message: `Added port ${portNumber} (${portInfo.process_name}) to monitored list`
+    };
+  }, [allPorts, monitoredPorts]);
+
   // Remove port from monitored list
   const removeFromMonitored = useCallback((pid: number) => {
     setMonitoredPorts(prev => prev.filter(mp => mp.pid !== pid));
@@ -160,6 +194,7 @@ export function usePorts() {
     fetchPorts,
     killProcess,
     addToMonitored,
-    removeFromMonitored
+    removeFromMonitored,
+    addMonitoredByPortNumber
   };
 }

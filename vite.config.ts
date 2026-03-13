@@ -7,7 +7,7 @@ export default defineConfig(async () => ({
   plugins: [react()],
   clearScreen: false,
   server: {
-    port: 18765,
+    port: 18771,
     strictPort: true,
     host: host || false,
     hmr: host

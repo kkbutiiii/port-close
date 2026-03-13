@@ -1,5 +1,5 @@
-import { PortCard } from './PortCard';
 import type { PortInfo, SortField, SortConfig } from '../types/port';
+import { PortCard } from './PortCard';
 
 interface PortListProps {
   ports: PortInfo[];
@@ -13,6 +13,7 @@ interface PortListProps {
   onKill?: (port: PortInfo) => void;
   showSort?: boolean;
   isLoading?: boolean;
+  totalCount?: number;
 }
 
 export function PortList({
@@ -26,12 +27,13 @@ export function PortList({
   onRemoveFromMonitored,
   onKill,
   showSort = true,
-  isLoading = false
+  isLoading = false,
+  totalCount
 }: PortListProps) {
   const SortHeader = () => (
-    <div className="sort-header">
+    <div className="sort-header-row">
       <div
-        className={`sort-header-item ${sortConfig.field === 'port' ? 'active' : ''}`}
+        className={`sort-header-cell ${sortConfig.field === 'port' ? 'active' : ''}`}
         onClick={() => onSort('port')}
       >
         PORT
@@ -40,7 +42,7 @@ export function PortList({
         )}
       </div>
       <div
-        className={`sort-header-item ${sortConfig.field === 'process_name' ? 'active' : ''}`}
+        className={`sort-header-cell ${sortConfig.field === 'process_name' ? 'active' : ''}`}
         onClick={() => onSort('process_name')}
       >
         PROCESS
@@ -49,7 +51,7 @@ export function PortList({
         )}
       </div>
       <div
-        className={`sort-header-item ${sortConfig.field === 'pid' ? 'active' : ''}`}
+        className={`sort-header-cell ${sortConfig.field === 'pid' ? 'active' : ''}`}
         onClick={() => onSort('pid')}
       >
         PID
@@ -58,7 +60,7 @@ export function PortList({
         )}
       </div>
       <div
-        className={`sort-header-item ${sortConfig.field === 'state' ? 'active' : ''}`}
+        className={`sort-header-cell ${sortConfig.field === 'state' ? 'active' : ''}`}
         onClick={() => onSort('state')}
       >
         STATE
@@ -66,8 +68,13 @@ export function PortList({
           <span className="sort-arrow">{sortConfig.direction === 'asc' ? '▲' : '▼'}</span>
         )}
       </div>
+      <div className="sort-header-cell actions">ACTION</div>
     </div>
   );
+
+  const displayCount = totalCount !== undefined && totalCount !== ports.length
+    ? `${ports.length} / ${totalCount}`
+    : ports.length;
 
   return (
     <div className="panel">
@@ -75,7 +82,7 @@ export function PortList({
         <h3 className="panel-title">
           {icon} {title}
         </h3>
-        <span className="panel-count">{ports.length}</span>
+        <span className="panel-count">{displayCount}</span>
       </div>
 
       {isLoading && ports.length === 0 ? (
@@ -92,7 +99,7 @@ export function PortList({
       ) : (
         <>
           {showSort && <SortHeader />}
-          <div className="port-list">
+          <div className="port-list compact">
             {ports.map((port) => (
               <PortCard
                 key={`${port.pid}-${port.port}`}

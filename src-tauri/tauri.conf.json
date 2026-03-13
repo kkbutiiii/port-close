@@ -5,7 +5,7 @@
   "identifier": "com.portclose.app",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:18765",
+    "devUrl": "http://localhost:18771",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"
   },
