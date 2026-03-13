@@ -42,3 +42,16 @@ Cargo.lock
 # Temporary files
 *.tmp
 *.temp
+
+# OMC state files
+.omc/
+src-tauri/.omc/
+
+# Build tools installer
+vs_BuildTools.exe
+
+# Downloaded packages
+*.7z
+*.zip
+*.tar.gz
+*.tar.xz

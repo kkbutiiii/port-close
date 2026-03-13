@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"ls -la src-tauri/target/release/\",\"description\":\"List full release directory\"}",
-  "error": "Exit code 2\nls: cannot access 'src-tauri/target/release/': No such file or directory",
-  "timestamp": "2026-03-13T04:49:51.029Z",
-  "retry_count": 3
-}

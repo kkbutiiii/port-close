@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"export PATH=\\\"$HOME/.cargo/bin:$PATH\\\" && cd src-tauri && cargo build --release 2>&1\",\"timeout\":300000,\"description\":\"Build Rust backend\"}",
-  "error": "Exit code 101\n   Compiling port-close v0.1.0 (C:\\Users\\11639\\Documents\\trae_projects\\0313-PortClose\\port-close\\src-tauri)\nerror[E0505]: cannot move out of `state` because it is borrowed\n   --> src\\main.rs:154:35\n    |\n148 | fn get_monitored_ports(pids: Vec<u32>, state: State<AppState>) -> Result<Vec<PortInfo>, String> {\n    |                                        ----- binding `state` declared here\n149 |     let mut system = state.system.lock().map_err(|e| e.to_string())?;\n    |                ...",
-  "timestamp": "2026-03-13T04:47:24.722Z",
-  "retry_count": 6
-}
